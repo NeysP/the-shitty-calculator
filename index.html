@@ -59,7 +59,20 @@ button {
 button:disabled { opacity: .4; cursor: not-allowed; }
 .primary { background: var(--green); color: #17200d; width: 100%; margin-top: 10px; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.actions button { min-height: 100px; }
+.actions button {
+  min-height: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.action-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 9px;
+}
 .kakske { background: var(--green); color: #17200d; }
 .betaald { background: #e4a96b; color: #27190d; }
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -108,8 +121,14 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 2
     <h2>Hey, <span id="welcome"></span>!</h2>
     <p class="notice">Wat hebben we vandaag gedaan?</p>
     <div class="actions">
-      <button class="kakske" onclick="addEvent('kakske')">💩<br>KAKSKE</button>
-      <button class="betaald" onclick="addEvent('betaald')">💸<br>BETAALD KAKSKE</button>
+      <button class="kakske" onclick="addEvent('kakske')">
+  <img class="action-image" src="Verander%20het%20maatpak%20en%20aktetas%20naar%20vrijetijdskleding%20en%20een%20ontspannen%20vrijetijdssetting.png" alt="Gewoon Kakske">
+  <span>💩 GEWOON KAKSKE</span>
+</button>
+<button class="betaald" onclick="addEvent('betaald')">
+  <img class="action-image" src="Een%20drol%20met%20een%20aktetas%20en%20een%20maatpak.jpeg" alt="Betaald Kakske">
+  <span>💸 BETAALD KAKSKE</span>
+</button>
     </div>
     <div id="message"></div>
   </section>
