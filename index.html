@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Shitty Calculator</title>
+
 <style>
 :root {
   --bg: #111310;
@@ -39,7 +40,7 @@ h1 span { color: var(--green); }
   margin: 16px 0;
 }
 h2 { font-size: 19px; margin: 0 0 16px; }
-input {
+input, select {
   width: 100%;
   padding: 14px;
   border-radius: 9px;
@@ -57,8 +58,17 @@ button {
   cursor: pointer;
 }
 button:disabled { opacity: .4; cursor: not-allowed; }
-.primary { background: var(--green); color: #17200d; width: 100%; margin-top: 10px; }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.primary {
+  background: var(--green);
+  color: #17200d;
+  width: 100%;
+  margin-top: 10px;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 .actions button {
   min-height: 0;
   padding: 10px;
@@ -75,34 +85,73 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 }
 .kakske { background: var(--green); color: #17200d; }
 .betaald { background: #e4a96b; color: #27190d; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 .stat {
   background: #171a14;
   border-radius: 10px;
   padding: 16px;
   text-align: center;
 }
-.number { font-size: 32px; font-weight: bold; color: var(--green); }
-.small { font-size: 13px; color: var(--muted); margin-top: 5px; }
-.notice { color: var(--muted); font-size: 13px; line-height: 1.5; }
-#message { margin-top: 14px; min-height: 22px; color: var(--green); }
-.tabs { display: flex; gap: 8px; margin-bottom: 15px; }
-.tabs button {
-  flex: 1; padding: 10px 5px; font-size: 13px;
-  background: #171a14; color: var(--muted);
+.number {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--green);
 }
-.tabs button.active { background: var(--green); color: #17200d; }
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.notice {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#message, #registerMessage {
+  margin-top: 14px;
+  min-height: 22px;
+  color: var(--green);
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.tabs button {
+  flex: 1;
+  padding: 10px 5px;
+  font-size: 13px;
+  background: #171a14;
+  color: var(--muted);
+}
+.tabs button.active {
+  background: var(--green);
+  color: #17200d;
+}
 .rank-row {
-  display: flex; justify-content: space-between;
-  padding: 12px 4px; border-bottom: 1px solid #34382f;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px solid #34382f;
 }
 .rank-row:last-child { border: 0; }
 .hidden { display: none; }
-footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 28px;
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
   <h1>THE <span>SHITTY</span><br>CALCULATOR</h1>
   <div class="subtitle">Because everybody does it. 💩</div>
@@ -112,24 +161,34 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 2
   <h2>Wie ben jij?</h2>
   <p class="notice">Kies een nickname en word deel van de Shitty community.</p>
   <input id="nickname" maxlength="20" placeholder="Jouw nickname">
-  <button class="primary" onclick="register()">Let's get shitty 💩</button>
+  <button class="primary" id="registerButton" onclick="register()">
+    Let's get shitty 💩
+  </button>
   <div id="registerMessage" class="notice"></div>
 </section>
 
 <section id="app" class="hidden">
+
   <section class="panel">
     <h2>Hey, <span id="welcome"></span>!</h2>
     <p class="notice">Wat hebben we vandaag gedaan?</p>
+
     <div class="actions">
-      <button class="kakske" onclick="addEvent('kakske')">
-  <img class="action-image" src="Verander%20het%20maatpak%20en%20aktetas%20naar%20vrijetijdskleding%20en%20een%20ontspannen%20vrijetijdssetting.png" alt="Gewoon Kakske">
-  <span>💩 GEWOON KAKSKE</span>
-</button>
-<button class="betaald" onclick="addEvent('betaald')">
-  <img class="action-image" src="Een%20drol%20met%20een%20aktetas%20en%20een%20maatpak.jpeg" alt="Betaald Kakske">
-  <span>💸 BETAALD KAKSKE</span>
-</button>
+      <button class="kakske" id="kakskeButton" onclick="addEvent('kakske')">
+        <img class="action-image"
+          src="Verander%20het%20maatpak%20en%20aktetas%20naar%20vrijetijdskleding%20en%20een%20ontspannen%20vrijetijdssetting.png"
+          alt="Gewoon Kakske">
+        <span>💩 GEWOON KAKSKE</span>
+      </button>
+
+      <button class="betaald" id="betaaldButton" onclick="addEvent('betaald')">
+        <img class="action-image"
+          src="Een%20drol%20met%20een%20aktetas%20en%20een%20maatpak.jpeg"
+          alt="Betaald Kakske">
+        <span>💸 BETAALD KAKSKE</span>
+      </button>
     </div>
+
     <div id="message"></div>
   </section>
 
@@ -145,135 +204,285 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 2
         <div class="small">Betaald Kakske</div>
       </div>
     </div>
-    <p class="notice" style="margin-bottom:0">Jouw persoonlijke telling op dit toestel.</p>
+    <p class="notice" style="margin-bottom:0">
+      Jouw persoonlijke telling.
+    </p>
   </section>
 
   <section class="panel">
     <h2>🏆 Shitty Rankings</h2>
-    <div class="tabs">
+
+    <p class="notice">Kies eerst de periode:</p>
+    <select id="period" onchange="loadRanking()">
+      <option value="week">Deze week</option>
+      <option value="month">Deze maand – Kakker van de maand</option>
+      <option value="all">Alle tijden</option>
+    </select>
+
+    <div class="tabs" style="margin-top:15px">
       <button class="active" onclick="showRanking('kakske',this)">Kakske</button>
       <button onclick="showRanking('betaald',this)">Betaald</button>
       <button onclick="showRanking('total',this)">Totaal</button>
     </div>
-    <div id="ranking"></div>
-    <p class="notice">Dit is voorlopig een lokale demo-ranking.</p>
+
+    <div id="ranking">
+      <p class="notice">Rankings worden geladen...</p>
+    </div>
+    <p class="notice">
+      Iedereen ziet dezelfde centrale ranking.
+    </p>
   </section>
 
-  <button class="primary" style="background:#34382f;color:white" onclick="logout()">Afmelden</button>
+  <p class="notice" style="text-align:center">
+    Je nickname blijft gekoppeld aan deze browser.
+    Wis je browsergegevens niet als je je account wilt behouden.
+  </p>
+
 </section>
 
 <footer>
   THE SHITTY CALCULATOR · Take it easy. 💩
 </footer>
+
 </main>
 
+<!-- Supabase verbinding -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const STORAGE_KEY = "shittyCalculatorV1";
-let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"users":{},"current":null}');
+const SUPABASE_URL = "https://yjfojtuvrhjpwgevgduc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pv4gf2gIxTfxJtRVzIoI8w_2J6cGOkp";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 let rankingType = "kakske";
+let currentNickname = null;
+let isBusy = false;
 
-function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+function showMessage(text, isError = false) {
+  const el = document.getElementById("message");
+  el.textContent = text;
+  el.style.color = isError ? "var(--red)" : "var(--green)";
 }
 
-function register() {
+function showRegisterMessage(text, isError = false) {
+  const el = document.getElementById("registerMessage");
+  el.textContent = text;
+  el.style.color = isError ? "var(--red)" : "var(--green)";
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+async function startApp() {
+  try {
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      const { error } = await db.auth.signInAnonymously();
+      if (error) throw error;
+    }
+
+    await checkExistingUser();
+
+  } catch (error) {
+    showRegisterMessage(
+      "Verbinding mislukt: " + error.message,
+      true
+    );
+  }
+}
+
+async function checkExistingUser() {
+  const { data, error } = await db.rpc("get_my_stats");
+
+  if (error) {
+    showRegisterMessage(
+      "Kon je account niet ophalen: " + error.message,
+      true
+    );
+    return;
+  }
+
+  if (data && data.nickname) {
+    currentNickname = data.nickname;
+    showApp();
+    await refreshStats();
+    await loadRanking();
+  }
+}
+
+async function register() {
+  if (isBusy) return;
+
   const name = document.getElementById("nickname").value.trim();
-  const msg = document.getElementById("registerMessage");
-  if (name.length < 2) {
-    msg.textContent = "Je nickname moet minstens 2 tekens bevatten.";
-    return;
-  }
-  const key = name.toLowerCase();
-  if (!data.users[key]) {
-    data.users[key] = { name, events: [] };
-  }
-  data.current = key;
-  save();
-  render();
-}
 
-function logout() {
-  data.current = null;
-  save();
-  render();
-}
-
-function addEvent(type) {
-  const user = data.users[data.current];
-  const now = Date.now();
-  const today = new Date().toDateString();
-  const recent = user.events.filter(e => now - e.time < 2 * 60 * 60 * 1000);
-  const daily = user.events.filter(e => new Date(e.time).toDateString() === today);
-
-  if (recent.length >= 3) {
-    document.getElementById("message").textContent =
-      "Dat lijkt wel spetterpoep! Even rustig aan. 💩";
-    return;
-  }
-  if (daily.length >= 5) {
-    document.getElementById("message").textContent =
-      "Meer dan 5 keer vandaag? Misschien even met de dokter praten. Deze registratie wordt niet toegevoegd.";
+  if (name.length < 2 || name.length > 20) {
+    showRegisterMessage(
+      "Je nickname moet tussen 2 en 20 tekens bevatten.",
+      true
+    );
     return;
   }
 
-  user.events.push({ type, time: now });
-  save();
-  render();
-  document.getElementById("message").textContent = "Kakske geregistreerd! 💩";
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) {
+    showRegisterMessage(
+      "Gebruik alleen letters, cijfers, _ of -.",
+      true
+    );
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    const { data, error } = await db.rpc("register_nickname", {
+      p_nickname: name
+    });
+
+    if (error) throw error;
+
+    currentNickname = data.nickname;
+    showApp();
+    await refreshStats();
+    await loadRanking();
+
+  } catch (error) {
+    showRegisterMessage(error.message, true);
+  } finally {
+    setBusy(false);
+  }
 }
 
-function render() {
-  const loggedIn = !!data.current;
-  document.getElementById("registerPanel").classList.toggle("hidden", loggedIn);
-  document.getElementById("app").classList.toggle("hidden", !loggedIn);
-  if (!loggedIn) return;
+function showApp() {
+  document.getElementById("registerPanel").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("welcome").textContent = currentNickname;
+}
 
-  const user = data.users[data.current];
-  document.getElementById("welcome").textContent = user.name;
+async function addEvent(type) {
+  if (isBusy) return;
+
+  setBusy(true);
+  showMessage("Registratie wordt verwerkt...");
+
+  try {
+    const { error } = await db.rpc("register_event", {
+      p_type: type
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      type === "betaald"
+        ? "Betaald Kakske geregistreerd! 💸"
+        : "Kakske geregistreerd! 💩"
+    );
+
+    await refreshStats();
+    await loadRanking();
+
+  } catch (error) {
+    showMessage(error.message, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function refreshStats() {
+  const { data, error } = await db.rpc("get_my_stats");
+
+  if (error) {
+    showMessage("Statistieken laden mislukt: " + error.message, true);
+    return;
+  }
+
+  if (!data) return;
+
   document.getElementById("totalKakske").textContent =
-    user.events.filter(e => e.type === "kakske").length;
+    data.kakske ?? 0;
+
   document.getElementById("totalBetaald").textContent =
-    user.events.filter(e => e.type === "betaald").length;
-  drawRanking();
+    data.betaald ?? 0;
+}
+
+function setBusy(busy) {
+  isBusy = busy;
+
+  document.getElementById("registerButton").disabled = busy;
+  document.getElementById("kakskeButton").disabled = busy;
+  document.getElementById("betaaldButton").disabled = busy;
 }
 
 function showRanking(type, button) {
   rankingType = type;
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
-  button.classList.add("active");
-  drawRanking();
-}
 
-function drawRanking() {
-  const users = Object.values(data.users).map(user => {
-    const kakske = user.events.filter(e => e.type === "kakske").length;
-    const betaald = user.events.filter(e => e.type === "betaald").length;
-    return {
-      name: user.name,
-      kakske,
-      betaald,
-      total: kakske + betaald
-    };
+  document.querySelectorAll(".tabs button").forEach(b => {
+    b.classList.remove("active");
   });
 
-  users.sort((a,b) => b[rankingType] - a[rankingType]);
+  button.classList.add("active");
+  loadRanking();
+}
+
+async function loadRanking() {
   const ranking = document.getElementById("ranking");
-  if (!users.length) {
-    ranking.innerHTML = '<p class="notice">Nog geen deelnemers.</p>';
-    return;
+  const period = document.getElementById("period").value;
+
+  ranking.innerHTML =
+    '<p class="notice">Rankings worden geladen...</p>';
+
+  try {
+    const { data, error } = await db.rpc("get_rankings", {
+      p_period: period
+    });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      ranking.innerHTML =
+        '<p class="notice">Nog geen deelnemers.</p>';
+      return;
+    }
+
+    const sorted = [...data].sort((a, b) => {
+      return Number(b[rankingType]) - Number(a[rankingType]);
+    });
+
+    ranking.innerHTML = sorted.map((user, index) => {
+      const score = Number(user[rankingType] || 0);
+
+      return `
+        <div class="rank-row">
+          <span>${index + 1}. ${escapeHTML(user.nickname)}</span>
+          <strong>${score}</strong>
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    ranking.innerHTML =
+      '<p class="notice">Ranking laden mislukt: ' +
+      escapeHTML(error.message) +
+      '</p>';
   }
-  ranking.innerHTML = users.map((u,i) =>
-    `<div class="rank-row"><span>${i+1}. ${escapeHTML(u.name)}</span><strong>${u[rankingType]}</strong></div>`
-  ).join("");
 }
 
-function escapeHTML(str) {
-  return str.replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[c]));
-}
-
-render();
+startApp();
 </script>
+
 </body>
 </html>
